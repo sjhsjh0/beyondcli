@@ -1,13 +1,18 @@
 {
   "name": "project-k",
-  "version": "0.1.0",
-  "description": "Coordinate reviewed work in a local Git queue with explicit Codex handoffs.",
+  "version": "0.2.0",
+  "description": "Set up a private project queue, coordinate scoped Cloud tasks on supported hosts and review exact commits.",
   "skills": "./skills/",
+  "onboardingSkill": "./skills/setup/SKILL.md",
   "interface": {
     "displayName": "Project K",
-    "shortDescription": "Queue tasks, reserve two slots and verify the exact revision.",
-    "longDescription": "Run a local demo or coordinate scoped work across Git worktrees. Review handoffs, record QA and CI for a commit, then wait for the owner.",
+    "shortDescription": "Coordinate and verify tasks",
+    "longDescription": "Set up a private project queue, coordinate scoped Cloud tasks on supported hosts and review exact commits.",
     "category": "Productivity",
-    "defaultPrompt": ["Run the offline Project K demo", "프로젝트 K의 작업 상태를 확인해 줘"]
+    "defaultPrompt": [
+      "Set up Project K",
+      "Start my project",
+      "Run the offline Project K demo"
+    ]
   }
 }

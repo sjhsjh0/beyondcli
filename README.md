@@ -1,53 +1,66 @@
-# 프로젝트 K · Project K
+# Project K
 
-**채팅·다채널 요청 → 공통 큐 → Codex 작업 인계 → 독립 검수 → 승인 대기**
+Plan work in chat, run up to two assignments at once and review the exact result before accepting it.
 
-검색 오류 제보와 사용 안내 요청이 따로 도착했습니다. 두 작업은 함께 시작해도 되지만, 배포 안내는 두 결과가 확인될 때까지 기다려야 합니다. 프로젝트 K는 누가 어떤 파일을 맡는지, 검수한 커밋이 지금 승인할 커밋과 같은지를 로컬 Git 작업 공간에서 추적합니다.
+A search fix and a documentation change can start together. Release notes wait for both. Project K keeps the dependency order, file boundaries and independent review visible, even when the requests arrived through different channels.
 
-**One queue for requests from different channels. Two work slots. Review the exact commit.**
+**0.2.0 release candidate.** This package adds setup and coordination skills for a supported Dot. The [published repository](https://github.com/sjhsjh0/project-k) at tag `v0.1.0` contains the earlier local workflow. This candidate has no public tag or directory listing.
 
-A search bug and a documentation request can start together. Release notes must wait for both. This Codex plugin keeps a local queue across Git worktrees, prepares handoffs and checks each revision before it reaches the owner.
+| Where you start | What you can do |
+| --- | --- |
+| Dot with the account plugin enabled | Ask for setup. On a capable host, the Dot can use native tasks in a saved Cloud environment and follow their results. One controlled task and an independent Cloud review were verified on a configured account. |
+| Local Codex marketplace | Run the offline demo, manage a Git queue and prepare manual handoffs. This installation stays in the local profile. |
+| Node.js 24 and Git | Run the tests or simulate native scheduling without signing in. No service, API key or npm dependencies are needed. |
 
-[한국어 사용법](#한국어-사용법) · [English guide](#english-guide) · [Action reference](plugins/project-k/skills/project-k/workflow.md) · [Notices](NOTICE.md) · [MIT License](LICENSE)
+## Try this candidate
 
-## Quick start · 빠른 시작
-
-Use Node.js 24, Git and a Codex CLI with `plugin` support. Tested on Linux with Node 24.19.0 and Git 2.52.0. Open the extracted folder or repository root, including its hidden .agents directory. No npm dependencies, API key or account are needed for the local demo.
-
-Node.js 24와 Git이 있는 환경에서 압축을 풀고 숨김 폴더 `.agents`가 있는 최상위 폴더로 이동하세요. 먼저 설치 없이 확인할 수 있습니다.
-
-```sh
-node plugins/project-k/skills/project-k/scripts/k.mjs demo
-```
-
-The disposable demo creates a temporary repository, reserves two tasks, retries a failed review and rejects stale CI. Look for these fields in the output. 임시 저장소에서만 실행됩니다. 출력 중 다음 항목을 확인하세요.
-
-```json
-{
-  "synthetic": true,
-  "reserved": ["search", "guide"],
-  "replayAssignments": 0,
-  "dependency": "release held",
-  "search": "QA failed, repair authorized, fresh QA and CI passed, awaiting owner",
-  "rev": 14,
-  "dispatched": false,
-  "remoteWrite": false
-}
-```
-
-### Install from GitHub · GitHub에서 설치
-
-Use the [Project K repository](https://github.com/sjhsjh0/project-k) at tag `v0.1.0` or the local folder below. Choose one installation method. GitHub 설치와 로컬 설치 중 하나만 선택하세요.
+Download the source ZIP from the reviewed pull request head or clone the candidate branch. Verify the full commit against the PR before running code. This does not install a plugin.
 
 ```sh
-codex plugin marketplace add https://github.com/sjhsjh0/project-k.git --ref v0.1.0
-codex plugin add project-k@project-k-local
-codex plugin list --marketplace project-k-local --json
+git clone --single-branch --branch feat/project-k-v0.2.0 https://github.com/sjhsjh0/project-k.git
+cd project-k
+git rev-parse HEAD
 ```
 
-### Install from this folder · 로컬 플러그인 설치
+For a credential-free preview, skip to [the offline demo](#see-the-workflow-offline). To use a Dot, build the account package from this source on Linux with Python 3. Use a new path outside the source folder. The builder refuses to overwrite an existing file. Inspect the seven entries before importing.
 
-The following commands register a local marketplace and install the plugin in the active Codex profile. Keep the source folder in place. 아래 명령은 현재 Codex 프로필에 설치합니다. 설치 후에도 원본 폴더를 유지하세요.
+```sh
+python3 tools/account.py ../project-k-account.zip
+python3 -m zipfile -l ../project-k-account.zip
+sha256sum ../project-k-account.zip
+```
+
+## Set up a Dot
+
+1. Review the **account** ZIP. It contains one portable plugin with two skills, their guides and notices. Where supported, ask [Plugin Creator](https://developers.openai.com/plugins/build/plugins) to import that ZIP as a private plugin in your intended account or workspace. Check the destination and approve creation only if you want a new copy. Check that both `setup` and `project-k` were accepted. An imported copy can have its own version and permissions. Do not assume updates or sign-ins transfer.
+2. Open [Plugins](https://learn.chatgpt.com/docs/plugins). Install or enable Project K for that account if needed. Check your [Dot's plugin access](https://learn.chatgpt.com/docs/dots/computers-and-apps). If the plugin is unavailable, stop and check account support or workspace policy. Import, installation from a Git repository and public directory submission are separate operations.
+3. Choose setup if offered or start a fresh Dot conversation and ask **Set up Project K**. Setup starts on request. It checks the owner, saved [Codex Cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments), repository access, dependencies, native task tools and private state. Review each proposed read, new record, usage and permission request. A fresh Cloud chat can check plugin visibility. Only an observed task and its result prove delegation.
+4. Choose your own saved environment with the repository and dependencies configured. Allow a read of the [GitHub repository](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) and confirm the branch and head. Check local edit access separately. Grant only the private project record access you intend. No remote write or PR permission is needed for the local trial.
+5. Ask **Start my project. Plan a search fix and a separate guide update. Wait for both before planning release notes.** Review the exact scope and task usage. When authorized and supported, the Dot sends the assignments itself, checks progress in the original tasks and routes results to independent review. Ask for status to resume if automatic continuation is unavailable.
+
+The [first-run guide](plugins/project-k/skills/setup/SKILL.md) explains missing connections. You need private persistent state with atomic revision checks. A private Page qualifies only with verified access and conditional updates. A dedicated persistent controller file is an alternative where supported. Separate Cloud checkouts do not share a local file by default. Keep project records outside source repositories. If the host lacks any required capability, the Dot should explain the missing step and hold work.
+
+## What the live trial verified
+
+A private installation exposed both skills. A Dot sent one approved documentation task directly to a saved Cloud environment. A separate Cloud task independently reconstructed and checked the same local commit, tree and raw diff. The edit added one line and preserved the file mode. Repeating the request created zero additional implementation tasks. A private project record accepted a conditional update and rejected a stale write.
+
+That trial used host tools and a disposable example. The example commit stayed local, so its GitHub CI remained on hold. Public package checks cover this repository only. Each project needs its own setup and consent. The trial did not establish unattended operation or authorize a merge, release or deployment.
+
+## See the workflow offline
+
+In the source folder on Linux with Node.js 24 and Git, run the following commands.
+
+```sh
+npm start -- demo
+npm start -- dots-demo
+npm test
+```
+
+The first demo uses a disposable Git repository. The second simulates two implementations, a repeated request, two reviews and a hold at `awaiting_owner`. No real Cloud tasks run. The commands `npm start -- setup` and `npm start -- dots` deliberately exit with status 2 and explain where to start. The tested CLI 0.159.0-alpha.3 rejected `codex exec --cloud`. Native [Dot tasks](https://learn.chatgpt.com/docs/dots/tasks-and-memory) depend on the account and host.
+
+### Install the source folder in a local Codex profile
+
+Keep the extracted folder including hidden directories. These commands change your current local profile.
 
 ```sh
 codex plugin marketplace add "$PWD"
@@ -55,69 +68,18 @@ codex plugin add project-k@project-k-local
 codex plugin list --marketplace project-k-local --json
 ```
 
-Check for `installed: true` and `enabled: true`. Start a fresh session and select the Project K skill. 새 세션에서 Project K 스킬을 선택하고 다음과 같이 요청하세요.
+Check for installed and enabled status. Start a new Codex session and ask **Run the offline Project K demo**. See the [local queue commands](plugins/project-k/skills/project-k/workflow.md). Local operators normalize chat and other channel requests manually. The plugin has no Slack or Teams listener, local MCP dependency, permanent scheduler or automatic background server.
 
-> 프로젝트 K 데모를 실행하고 배포 안내가 왜 보류됐는지 알려줘.
->
-> Run the Project K offline demo and explain why the release task is still waiting.
+## Review boundaries
 
-The plugin itself makes no network calls. Using an assistant to run a skill is subject to your account and usage limits. 모델 사용량 없이 시험하려면 터미널에서 위 데모를 직접 실행하세요.
+Follow the [native procedure](plugins/project-k/skills/project-k/native.md) and [host contract](HOST.md). Only the host can create tasks or authenticate actors. The skills supply instructions. The source includes a tested reference controller with injected capabilities. Neither mode pushes changes, opens a PR, merges or deploys. Each later action requires its own owner decision and permissions. Cloud tasks can consume plan usage.
 
-## 한국어 사용법
+The public checks run Node.js 24 on the exact source commit, rebuild the account ZIP twice and compare the bytes. A passing check does not grant permission to merge or release. Both require explicit owner approval.
 
-1. **설치 화면** — CLI에서 `/plugins`를 열거나, 데스크톱에서 마켓플레이스가 있는 저장소를 연 뒤 앱을 다시 시작하세요. Plugins에서 저장소 출처인 Project K를 선택하고 설치·활성화한 뒤 새 세션을 엽니다. 지원 버전과 조직 정책에 따라 출처가 보이지 않을 수 있습니다.
-2. **작업 접수** — 작업할 Git 저장소의 루트에서 채팅이나 메일로 받은 요청을 직접 요약해 입력합니다. 같은 채널과 원본 ID는 한 번만 받습니다. Slack·Teams·메일을 직접 읽지 않습니다.
-3. **배정과 인계** — 소유자가 범위, 기준 커밋과 담당자를 확인하면 서로 독립인 작업 두 개까지 배정합니다. 실행자는 반환된 인계 내용을 보고 별도 작업 공간에서 지정된 부모 커밋의 자식 커밋 한 개를 만듭니다. 제어용 작업 공간의 HEAD는 유지합니다.
-4. **검수와 승인** — 다른 검수자가 정확한 결과 커밋을 확인합니다. 수정하면 새 승인과 검수를 받습니다. 동일 SHA의 QA와 CI가 통과해야 소유자 결정을 기록할 수 있습니다. 의존 작업은 승인된 선행 결과가 기준 이력에 들어간 뒤에만 시작합니다.
-5. **지원 경계** — 웹과 모바일의 Dots 대화가 이 컴퓨터의 로컬 스크립트나 로컬 MCP를 실행하지 않습니다. Codex Cloud 연결은 운영자가 인계하는 방식입니다. 자동 실행, 원격 푸시, PR 생성과 병합은 수행하지 않습니다.
+## Inspiration
 
-## English guide
+A [preserved post attributed to Boris Cherny](https://www.teapaw.org/bcherny/status/2135821781680509089) describes moving to a cloud workflow with 95% of requests in Projects, 5% through a Slack tag and little CLI use. The original X post was not independently verified. See [Claude Code Projects](https://code.claude.com/docs/en/claude-projects). Project K explores how one queue can keep work from several channels in order and independently checked.
 
-1. **Find the skill.** Open `/plugins` in the CLI. In a supported desktop app, open the marketplace repository, restart, then use Plugins and select the Project K repository source. Install or enable it and start a fresh session. Availability depends on client and admin policy.
-2. **Normalize a request.** Supply a short sanitized summary from chat, email or a ticket. Project K does not poll Slack, Teams or email. The source channel and external ID identify duplicates.
-3. **Reserve work.** The owner confirms the plan, base, author and reviewer. Hand the reservation to an authorized worker in a separate worktree at the returned parent. Keep the control worktree on its base. Each result is one child commit.
-4. **Review the result.** A different reviewer checks that commit. Repairs require fresh authorization and a new review. Record matching CI evidence before the owner decides. Integrate accepted dependencies separately before authorizing dependent work.
-5. **Know the boundary.** Web and mobile Dots cannot run this local script or a local MCP server. The plugin prepares manual handoffs for Codex Cloud. It cannot launch hosted jobs, push changes, create PRs or merge them.
+An independent project with no official affiliation with OpenAI, Anthropic or GitHub. If the workflow helps, consider starring the [repository](https://github.com/sjhsjh0/project-k).
 
-### First local task · 첫 로컬 작업
-
-From the package root, save the absolute CLI path in this shell, then move to a trusted local Git repository with a commit. Replace the example path. The following write is for an empty queue. 첫 명령으로 도구 경로를 잡은 뒤 대상 저장소로 이동하세요. 마지막 명령은 작업 한 건을 로컬에 기록합니다.
-
-```sh
-K="$PWD/plugins/project-k/skills/project-k/scripts/k.mjs"
-cd /path/to/your/local/repository
-node "$K" tools
-node "$K" status
-printf '%s\n' '{"op":"intake","id":"guide","channel":"chat","external":"ticket-1","title":"Clarify setup","files":["README.md"],"needs":[],"request":"msg-1","rev":0}' | node "$K" apply
-```
-
-Use [the action reference](plugins/project-k/skills/project-k/workflow.md) for the remaining steps. Requests use the current queue revision. After an uncertain response, inspect status and reconcile the original request. Replaying it will not dispatch a second handoff.
-
-The SQLite queue lives in `project-k-v1/queue.sqlite` under the Git common directory. It is shared by linked worktrees on one machine. Keep it private and backed up. Separate clones do not coordinate. Revocation blocks further local actions and dependent tasks. Stop external workers separately. Worker identity, owner authority and external check outcomes are operator attestations. The plugin verifies local Git ancestry and changed paths, but does not authenticate people, query CI providers or protect against a malicious local administrator.
-
-작업 기록은 Git 공통 디렉터리 아래 SQLite에 남습니다. 한 컴퓨터의 연결된 worktree만 같은 기록을 사용합니다. 별도 복제본은 서로 동기화되지 않습니다. 인증값이나 개인 자료를 넣지 마세요. 승인 철회 후 외부 작업자는 별도로 중지해야 합니다. 신원, 승인과 CI 결과는 운영자가 원본에 근거해 입력해야 합니다.
-
-### Test and remove · 검사와 제거
-
-```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
-npm test
-npm start -- demo
-```
-
-Only run the following removal commands if you want to remove this install. Removing the plugin leaves local project history intact. 아래 제거 명령은 프로젝트별 작업 기록을 지우지 않습니다.
-
-```sh
-codex plugin remove project-k@project-k-local
-codex plugin marketplace remove project-k-local
-```
-
-## Why Project K · 시작한 이유
-
-Boris Cherny는 [Claude Code 활용기 보존본](https://www.teapaw.org/bcherny/status/2135821781680509089)에서 자신의 작업 중 95%를 Projects에서, 5%를 Slack의 Tag에서 처리하고 CLI는 거의 사용하지 않는다고 설명했습니다. 여러 터미널을 오가는 대신 요청부터 검수까지 이어지는 흐름에 집중하는 방식에서 이 프로젝트를 시작했습니다.
-
-Boris Cherny described doing 95% of his work in Projects and 5% in Tag on Slack, with little CLI use. These are his personal figures from an archived copy. Project K explores a cloud-centered workflow where requests from different channels share dependencies and independent review.
-
-[Claude Projects](https://code.claude.com/docs/en/claude-projects) · [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) · [Codex commands](https://learn.chatgpt.com/docs/developer-commands) · [Plugin packaging](https://developers.openai.com/plugins/build/plugins) · [Plugin clients](https://learn.chatgpt.com/docs/plugins)
-
-독립 프로젝트입니다. Project K has no official affiliation with OpenAI or Anthropic.
+[MIT License](LICENSE) · [Notices](NOTICE.md)

@@ -41,6 +41,10 @@ export const actions = {
 };
 
 function git(cwd, ...args) {
+  return gitBytes(cwd, ...args).toString("utf8").replace(/\n$/, "");
+}
+
+function gitBytes(cwd, ...args) {
   try {
     return execFileSync(
       "git",
@@ -54,7 +58,7 @@ function git(cwd, ...args) {
       ],
       {
         cwd,
-        encoding: "utf8",
+        encoding: "buffer",
         timeout: 8000,
         maxBuffer: 1024 * 1024,
         env: {
@@ -66,7 +70,7 @@ function git(cwd, ...args) {
         },
         stdio: ["ignore", "pipe", "pipe"],
       },
-    ).replace(/\n$/, "");
+    );
   } catch {
     throw new Error("git_check_failed");
   }
@@ -431,4 +435,21 @@ export function queue(cwd, request = undefined) {
   } finally {
     db.close();
   }
+}
+
+// Inspect a trusted, isolated checkout. The controller must separately verify
+// the repo identity, original thread, reviewer and any dependency artifacts.
+export function inspectCheckout(cwd, base, files) {
+  const { root, head } = repo(cwd);
+  check(oid(base) && list(files, file), "invalid_scope");
+  check(!git(root, "status", "--porcelain=v1", "--untracked-files=all"), "dirty");
+  const delta = verifyResult(root, { base, parent: base, files }, head);
+  check(delta.length === files.length && new Set(files).size === files.length, "scope_changed");
+  for (const path of delta) {
+    const mode = git(root, "ls-tree", head, "--", path).slice(0, 6);
+    check(git(root, "ls-tree", base, "--", path).startsWith(mode + " blob "), "tracked_files_only");
+  }
+  const bytes = gitBytes(root, "diff", "--binary", "--full-index", "--no-renames",
+    "--no-ext-diff", "--no-textconv", "--no-color", base, head, "--");
+  return { base, sha: head, diff: createHash("sha256").update(bytes).digest("hex"), files, clean: true, regular: true, singleParent: true };
 }
