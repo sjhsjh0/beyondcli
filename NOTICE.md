@@ -1,8 +1,6 @@
-# 고지 · Notices
+# Notices
 
 Copyright (c) 2026 Jihoon Seo
-
-프로젝트 K와 포함된 예제에는 [MIT 라이선스](LICENSE)가 적용됩니다. 복사하거나 재배포할 때 저작권 표시와 허가 고지를 함께 보존하세요.
 
 Project K and its bundled examples are available under the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
 

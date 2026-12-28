@@ -1,4 +1,4 @@
-# Local workflow · 로컬 작업 절차
+# Local workflow
 
 Use Node 24 and Git on a trusted Linux or macOS local filesystem. Set the working directory to the target worktree root. The installed skill's sibling `scripts/k.mjs` takes `demo`, `tools`, `status` or `apply`. There is no server. Only `apply` changes the target queue.
 
@@ -26,5 +26,3 @@ For a manual Codex handoff, show the owner the returned task, base, parent, plan
 A failed review or CI requires a fresh owner authorization, then a fresh claim. Keep the original base and identities. The repair parent is the failed commit. Two repairs maximum. A replay with the same message ID and exact original payload returns current state without a new handoff. Use status and operator receipts to resolve uncertain work. Never assume a missing response means nothing ran. A changed base blocks progress until the operator reconciles or revokes and replans. Keep base stable for outstanding tasks and integrate approved dependencies separately before authorizing their dependents.
 
 The operator controls this local database. IDs and verdicts are attestations and do not authenticate the speaker or fetch external CI. Require original records. Duplicate protection is scoped to one shared Git common directory, not independent clones. Back up the queue with appropriate file protections. Do not delete or reset it to clear a hold.
-
-한국어 요약 — 먼저 status로 현재 rev와 HEAD를 읽으세요. 수동 입력 → 소유자 승인 → 작업 배정 → 별도 작업 공간에서 구현 → 같은 커밋 독립 검수와 CI → 소유자 최종 확인 순서입니다. 실패하면 같은 담당자와 기준 커밋으로 새 승인을 받고 수정합니다. 응답 유실 시 원래 요청을 그대로 대조하고, 철회 시 실행 중인 작업자에게 별도로 중지를 알려야 합니다. 승인과 검수 근거는 운영자가 원본으로 확인합니다.
