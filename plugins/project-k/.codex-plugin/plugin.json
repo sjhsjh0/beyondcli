@@ -1,0 +1,13 @@
+{
+  "name": "project-k",
+  "version": "0.1.0",
+  "description": "Coordinate reviewed work in a local Git queue with explicit Codex handoffs.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Project K",
+    "shortDescription": "Queue tasks, reserve two slots and verify the exact revision.",
+    "longDescription": "Run a local demo or coordinate scoped work across Git worktrees. Review handoffs, record QA and CI for a commit, then wait for the owner.",
+    "category": "Productivity",
+    "defaultPrompt": ["Run the offline Project K demo", "프로젝트 K의 작업 상태를 확인해 줘"]
+  }
+}
