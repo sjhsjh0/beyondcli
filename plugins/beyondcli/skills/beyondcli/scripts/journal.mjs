@@ -3,6 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { closeSync, existsSync, lstatSync, openSync, readdirSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { legacyStorage, storagePath } from "./storage-paths.mjs";
 
 function check(ok) {
   if (!ok) throw new Error("private_journal_required");
@@ -26,7 +27,9 @@ export function openJournal(directory, binding, { initialize = false } = {}) {
         !(existsSync(join(p, "HEAD")) && existsSync(join(p, "objects"))));
       if (dirname(p) === p) break;
     }
-    const file = join(directory, "project-k.sqlite");
+    const selected = storagePath(directory, "beyondcli.sqlite", legacyStorage.journal);
+    const file = selected.path;
+    check(!initialize || !selected.prior);
     if (initialize === true) closeSync(openSync(file, "wx", 0o600));
     const stat = lstatSync(file);
     check(stat.isFile() && stat.uid === uid && stat.nlink === 1 && (stat.mode & 0o777) === 0o600);

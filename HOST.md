@@ -1,6 +1,6 @@
 # Host integration and acceptance
 
-The account plugin contains instructions and guides. It cannot provision tools. The source reference under `plugins/project-k/skills/project-k/scripts` provides a bounded controller for trusted integrations. Function names below are local JavaScript contracts. They do not describe a remote API. No live client or authentication is bundled.
+The account plugin contains instructions and guides. It cannot provision tools. The source reference under `plugins/beyondcli/skills/beyondcli/scripts` provides a bounded controller for trusted integrations. Function names below are local JavaScript contracts. They do not describe a remote API. No live client or authentication is bundled.
 
 ## Controller
 

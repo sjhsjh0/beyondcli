@@ -1,6 +1,6 @@
 {
-  "name": "project-k-local",
-  "version": "0.2.1",
+  "name": "beyondcli-local",
+  "version": "0.3.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node plugins/project-k/skills/project-k/scripts/k.mjs",
+    "start": "node plugins/beyondcli/skills/beyondcli/scripts/k.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }

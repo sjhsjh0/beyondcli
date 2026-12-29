@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Jihoon Seo
 
-BeyondCLI (formerly Project K) and its bundled examples are available under the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
+BeyondCLI and its bundled examples are available under the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
 
 Node.js, Git and Codex are supplied separately. No external package dependencies or third-party skill texts are bundled.
 

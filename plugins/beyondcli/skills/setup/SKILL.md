@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Guide a first BeyondCLI (formerly Project K) setup, a request such as Set up BeyondCLI or Set up Project K or Start my project, or a return after permissions, repository or environment changes.
+description: Guide a first BeyondCLI setup, a request such as Set up BeyondCLI or Start my project, or a return after permissions, repository or environment changes.
 ---
 
 # Set up BeyondCLI
@@ -20,4 +20,4 @@ Report verified choices, missing steps and whether anything changed. Give this e
 
 > Start my project. Plan a small documentation fix and a separate example update. Show me the files and expected usage before starting Cloud tasks.
 
-Continue an existing project request through the [BeyondCLI skill](../project-k/SKILL.md) after setup. Setup alone never authorizes work.
+Continue an existing project request through the [BeyondCLI skill](../beyondcli/SKILL.md) after setup. Setup alone never authorizes work.

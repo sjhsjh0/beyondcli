@@ -4,9 +4,9 @@ import sys
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/project-k"
-FILES = ("plugin.json", "skills/setup/SKILL.md", "skills/project-k/SKILL.md",
-         "skills/project-k/native.md", "skills/project-k/workflow.md", "LICENSE", "NOTICE.md")
+PLUGIN = ROOT / "plugins/beyondcli"
+FILES = ("plugin.json", "skills/setup/SKILL.md", "skills/beyondcli/SKILL.md",
+         "skills/beyondcli/native.md", "skills/beyondcli/workflow.md", "LICENSE", "NOTICE.md")
 
 
 def build(output):

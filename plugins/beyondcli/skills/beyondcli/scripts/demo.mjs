@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { queue } from "./queue.mjs";
 
 export function demo() {
-  const root = mkdtempSync(join(tmpdir(), "project-k-"));
+  const root = mkdtempSync(join(tmpdir(), "beyondcli-"));
   const git = (...args) =>
     execFileSync(
       "git",

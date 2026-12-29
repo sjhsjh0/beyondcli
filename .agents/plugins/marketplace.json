@@ -1,14 +1,14 @@
 {
-  "name": "project-k-local",
+  "name": "beyondcli-local",
   "interface": {
     "displayName": "BeyondCLI"
   },
   "plugins": [
     {
-      "name": "project-k",
+      "name": "beyondcli",
       "source": {
         "source": "local",
-        "path": "./plugins/project-k"
+        "path": "./plugins/beyondcli"
       },
       "policy": {
         "installation": "AVAILABLE",
