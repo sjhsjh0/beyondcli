@@ -1,10 +1,10 @@
-# Project K
+# BeyondCLI
 
-Plan work in chat, run up to two assignments at once and review the exact result before accepting it.
+A Boris Cherny–inspired Claude Projects workflow adapted to GPT, Dots and Codex Cloud. Plan work in chat, run up to two assignments at once and review the exact result before accepting it.
 
-A search fix and a documentation change can start together. Release notes wait for both. Project K keeps the dependency order, file boundaries and independent review visible, even when the requests arrived through different channels.
+A search fix and a documentation change can start together. Release notes wait for both. BeyondCLI keeps the dependency order, file boundaries and independent review visible, even when the requests arrived through different channels.
 
-**0.2.0 release candidate.** This package adds setup and coordination skills for a supported Dot. The [published repository](https://github.com/sjhsjh0/project-k) at tag `v0.1.0` contains the earlier local workflow. This candidate has no public tag or directory listing.
+**BeyondCLI (formerly Project K).** The [release page](https://github.com/sjhsjh0/beyondcli/releases) lists published source and account packages, including the historical v0.2.0 release. The original plugin identifiers and existing release assets remain unchanged. The current source uses the BeyondCLI display name; earlier versions retain their historical label.
 
 | Where you start | What you can do |
 | --- | --- |
@@ -12,29 +12,29 @@ A search fix and a documentation change can start together. Release notes wait f
 | Local Codex marketplace | Run the offline demo, manage a Git queue and prepare manual handoffs. This installation stays in the local profile. |
 | Node.js 24 and Git | Run the tests or simulate native scheduling without signing in. No service, API key or npm dependencies are needed. |
 
-## Try this candidate
+## Try BeyondCLI
 
-Download the source ZIP from the reviewed pull request head or clone the candidate branch. Verify the full commit against the PR before running code. This does not install a plugin.
+Download a source or account ZIP from the [releases](https://github.com/sjhsjh0/beyondcli/releases), or clone the current repository. Check the full commit and release asset digest before executing or importing a package. A clone alone does not install a plugin.
 
 ```sh
-git clone --single-branch --branch feat/project-k-v0.2.0 https://github.com/sjhsjh0/project-k.git
-cd project-k
+git clone https://github.com/sjhsjh0/beyondcli.git
+cd beyondcli
 git rev-parse HEAD
 ```
 
 For a credential-free preview, skip to [the offline demo](#see-the-workflow-offline). To use a Dot, build the account package from this source on Linux with Python 3. Use a new path outside the source folder. The builder refuses to overwrite an existing file. Inspect the seven entries before importing.
 
 ```sh
-python3 tools/account.py ../project-k-account.zip
-python3 -m zipfile -l ../project-k-account.zip
-sha256sum ../project-k-account.zip
+python3 tools/account.py ../beyondcli-account.zip
+python3 -m zipfile -l ../beyondcli-account.zip
+sha256sum ../beyondcli-account.zip
 ```
 
 ## Set up a Dot
 
 1. Review the **account** ZIP. It contains one portable plugin with two skills, their guides and notices. Where supported, ask [Plugin Creator](https://developers.openai.com/plugins/build/plugins) to import that ZIP as a private plugin in your intended account or workspace. Check the destination and approve creation only if you want a new copy. Check that both `setup` and `project-k` were accepted. An imported copy can have its own version and permissions. Do not assume updates or sign-ins transfer.
-2. Open [Plugins](https://learn.chatgpt.com/docs/plugins). Install or enable Project K for that account if needed. Check your [Dot's plugin access](https://learn.chatgpt.com/docs/dots/computers-and-apps). If the plugin is unavailable, stop and check account support or workspace policy. Import, installation from a Git repository and public directory submission are separate operations.
-3. Choose setup if offered or start a fresh Dot conversation and ask **Set up Project K**. Setup starts on request. It checks the owner, saved [Codex Cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments), repository access, dependencies, native task tools and private state. Review each proposed read, new record, usage and permission request. A fresh Cloud chat can check plugin visibility. Only an observed task and its result prove delegation.
+2. Open [Plugins](https://learn.chatgpt.com/docs/plugins). Install or enable BeyondCLI for that account if needed. Check your [Dot's plugin access](https://learn.chatgpt.com/docs/dots/computers-and-apps). If the plugin is unavailable, stop and check account support or workspace policy. Import, installation from a Git repository and public directory submission are separate operations.
+3. Choose setup if offered or start a fresh Dot conversation and ask **Set up BeyondCLI** (the existing **Set up Project K** prompt remains compatible). Setup starts on request. It checks the owner, saved [Codex Cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments), repository access, dependencies, native task tools and private state. Review each proposed read, new record, usage and permission request. A fresh Cloud chat can check plugin visibility. Only an observed task and its result prove delegation.
 4. Choose your own saved environment with the repository and dependencies configured. Allow a read of the [GitHub repository](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) and confirm the branch and head. Check local edit access separately. Grant only the private project record access you intend. No remote write or PR permission is needed for the local trial.
 5. Ask **Start my project. Plan a search fix and a separate guide update. Wait for both before planning release notes.** Review the exact scope and task usage. When authorized and supported, the Dot sends the assignments itself, checks progress in the original tasks and routes results to independent review. Ask for status to resume if automatic continuation is unavailable.
 
@@ -68,7 +68,7 @@ codex plugin add project-k@project-k-local
 codex plugin list --marketplace project-k-local --json
 ```
 
-Check for installed and enabled status. Start a new Codex session and ask **Run the offline Project K demo**. See the [local queue commands](plugins/project-k/skills/project-k/workflow.md). Local operators normalize chat and other channel requests manually. The plugin has no Slack or Teams listener, local MCP dependency, permanent scheduler or automatic background server.
+Check for installed and enabled status. Start a new Codex session and ask **Run the offline BeyondCLI demo** (existing Project K prompt also works). See the [local queue commands](plugins/project-k/skills/project-k/workflow.md). Local operators normalize chat and other channel requests manually. The plugin has no Slack or Teams listener, local MCP dependency, permanent scheduler or automatic background server.
 
 ## Review boundaries
 
@@ -78,8 +78,8 @@ The public checks run Node.js 24 on the exact source commit, rebuild the account
 
 ## Inspiration
 
-A [preserved post attributed to Boris Cherny](https://www.teapaw.org/bcherny/status/2135821781680509089) describes moving to a cloud workflow with 95% of requests in Projects, 5% through a Slack tag and little CLI use. The original X post was not independently verified. See [Claude Code Projects](https://code.claude.com/docs/en/claude-projects). Project K explores how one queue can keep work from several channels in order and independently checked.
+A [preserved post attributed to Boris Cherny](https://www.teapaw.org/bcherny/status/2135821781680509089) describes moving to a cloud workflow with 95% of requests in Projects, 5% through a Slack tag and little CLI use. The original X post was not independently verified. See [Claude Code Projects](https://code.claude.com/docs/en/claude-projects). BeyondCLI explores how one queue can keep work from several channels in order and independently checked.
 
-An independent project with no official affiliation with OpenAI, Anthropic or GitHub. If the workflow helps, consider starring the [repository](https://github.com/sjhsjh0/project-k).
+An independent project with no official affiliation with OpenAI, Anthropic or GitHub. If the workflow helps, consider starring the [repository](https://github.com/sjhsjh0/beyondcli).
 
 [MIT License](LICENSE) · [Notices](NOTICE.md)
