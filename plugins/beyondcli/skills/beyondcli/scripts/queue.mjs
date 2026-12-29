@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
+import { legacyStorage, storagePath } from "./storage-paths.mjs";
 
 export function check(ok, code = "invalid_input") {
   if (!ok) throw new Error(code);
@@ -340,7 +341,8 @@ function validate(r) {
 export function queue(cwd, request = undefined) {
   const key = request === undefined ? null : validate(request);
   const context = repo(cwd);
-  const dir = join(context.common, "project-k-v1");
+  const selected = storagePath(context.common, "beyondcli-v1", legacyStorage.queue);
+  const dir = selected.path;
   const path = join(dir, "queue.sqlite");
   const stat = (p) => lstatSync(p, { throwIfNoEntry: false });
   const snapshot = (rev, tasks, extra = {}) => ({
@@ -369,7 +371,7 @@ export function queue(cwd, request = undefined) {
     check(!info || (info.isFile() && info.nlink === 1), "unsafe_state_file");
   }
   check(
-    stat(path) || (request?.op === "intake" && request.rev === 0),
+    stat(path) || (!selected.prior && request?.op === "intake" && request.rev === 0),
     "state_missing",
   );
   const db = new DatabaseSync(path, { readOnly: !key, timeout: 5000 });

@@ -1,11 +1,11 @@
 ---
-name: project-k
-description: Use BeyondCLI (formerly Project K) to plan a project, assign authorized Codex Cloud work from a Dot, resume tasks, verify exact results or run the offline Codex queue demo.
+name: beyondcli
+description: Use BeyondCLI to plan a project, assign authorized Codex Cloud work from a Dot, resume tasks, verify exact results or run the offline Codex queue demo.
 ---
 
 # BeyondCLI
 
-For "Set up BeyondCLI", "Set up Project K", "Start my project", a new request, or a changed setup, follow [setup](../setup/SKILL.md). For a Dot, read the [native workflow](native.md) before acting. If these resources, trusted private state or host tools are unavailable, give the exact setup step and stop. Do not silently switch the user to local work.
+For "Set up BeyondCLI", "Start my project", a new request, or a changed setup, follow [setup](../setup/SKILL.md). For a Dot, read the [native workflow](native.md) before acting. If these resources, trusted private state or host tools are unavailable, give the exact setup step and stop. Do not silently switch the user to local work.
 
 ## Coordinate on the host
 

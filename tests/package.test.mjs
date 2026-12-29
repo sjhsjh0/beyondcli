@@ -5,29 +5,31 @@ const file = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const json = (p) => JSON.parse(file(p));
 test("marketplace, version, skill and bundled script paths resolve offline", () => {
   const market = json(".agents/plugins/marketplace.json");
-  assert.equal(market.name, "project-k-local");
+  assert.equal(market.name, "beyondcli-local");
   assert.equal(market.interface.displayName, "BeyondCLI");
   assert.equal(market.plugins.length, 1);
   const [plugin] = market.plugins;
   assert.deepEqual(plugin.source, {
     source: "local",
-    path: "./plugins/project-k",
+    path: "./plugins/beyondcli",
   });
   const dir = plugin.source.path + "/";
   const manifest = json(dir + ".codex-plugin/plugin.json");
   assert.equal(manifest.name, plugin.name);
+  assert.equal(manifest.name, "beyondcli");
   assert.equal(manifest.version, json("package.json").version);
   assert.equal(manifest.version, json("package-lock.json").version);
-  const skill = dir + manifest.skills + "project-k/";
+  const skill = dir + manifest.skills + "beyondcli/";
   assert.match(
     file(skill + "SKILL.md"),
-    /^---\nname: project-k\ndescription: [^\n]+\n---/,
+    /^---\nname: beyondcli\ndescription: [^\n]+\n---/,
   );
   for (const name of [
     "workflow.md",
     "scripts/k.mjs",
     "scripts/queue.mjs",
     "scripts/demo.mjs",
+    "scripts/storage-paths.mjs",
   ])
     assert.ok(file(skill + name));
   for (const [, href] of file("README.md").matchAll(/\]\(([^)]+)\)/g)) {
@@ -37,11 +39,12 @@ test("marketplace, version, skill and bundled script paths resolve offline", () 
 });
 
 test("portable and compatibility manifests share a real English setup skill", () => {
-  const dir = "plugins/project-k/";
+  const dir = "plugins/beyondcli/";
   const portable = json(dir + "plugin.json");
   const overlay = json(dir + ".codex-plugin/plugin.json");
   assert.equal(portable.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
   assert.equal(portable.name, overlay.name);
+  assert.equal(portable.name, "beyondcli");
   assert.equal(portable.version, overlay.version);
   assert.equal(portable.license, "MIT");
   for (const ui of [overlay.interface, portable.extensions["com.openai"].interface]) {
@@ -55,10 +58,10 @@ test("portable and compatibility manifests share a real English setup skill", ()
   assert.equal(overlay.onboardingSkill, "./skills/setup/SKILL.md");
   const setup = file(dir + overlay.onboardingSkill);
   assert.match(setup, /^---\nname: setup\ndescription: [^\n]+\n---/);
-  for (const text of ["Set up Project K", "Start my project", "GitHub",
+  for (const text of ["Set up BeyondCLI", "Start my project", "GitHub",
     "Cloud", "private Space", "consent", "file", "revision", "Stop on denial"])
     assert.ok(setup.includes(text), text);
-  for (const s of ["setup", "project-k"]) {
+  for (const s of ["setup", "beyondcli"]) {
     for (const [, path] of file(dir + "skills/" + s + "/SKILL.md").matchAll(/\]\(([^)]+)\)/g))
       if (!path.startsWith("https://")) assert.ok(file(dir + "skills/" + s + "/" + path));
   }

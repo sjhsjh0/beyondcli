@@ -1,4 +1,4 @@
-name: Project K checks
+name: BeyondCLI checks
 
 on:
   push:

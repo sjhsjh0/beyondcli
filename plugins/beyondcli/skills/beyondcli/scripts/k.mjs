@@ -18,7 +18,7 @@ try {
   else if (op === "demo") result = demo();
   else if (op === "setup" || op === "dots") {
     result = { ...setup(), reason: "native_host_required",
-      next: "Open a fresh Dot with the account plugin enabled and ask Set up Project K.",
+      next: "Open a fresh Dot with the account plugin enabled and ask Set up BeyondCLI.",
       dispatched: false, remoteWrite: false };
     process.exitCode = 2;
   }

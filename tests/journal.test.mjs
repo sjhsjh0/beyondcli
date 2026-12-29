@@ -1,11 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, chmodSync, rmSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, chmodSync, renameSync, existsSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { fixture } from "../plugins/project-k/skills/project-k/scripts/simulation.mjs";
-import { setup, advance } from "../plugins/project-k/skills/project-k/scripts/native.mjs";
-import { openJournal } from "../plugins/project-k/skills/project-k/scripts/journal.mjs";
+import { fixture } from "../plugins/beyondcli/skills/beyondcli/scripts/simulation.mjs";
+import { setup, advance } from "../plugins/beyondcli/skills/beyondcli/scripts/native.mjs";
+import { openJournal } from "../plugins/beyondcli/skills/beyondcli/scripts/journal.mjs";
+
+import { legacyStorage } from "../plugins/beyondcli/skills/beyondcli/scripts/storage-paths.mjs";
 
 function sandbox(t) {
   const folder = mkdtempSync(join(tmpdir(), "private-journal-"));
@@ -48,4 +50,23 @@ test("reject public, linked and repository paths before creating state", t => {
   mkdirSync(join(dir, ".git"));
   assert.throws(() => init(dir));
   assert.throws(() => openJournal(resolve("."), "a".repeat(64)));
+});
+
+test("pre-0.3 private journal reopens its original revision and rejects ambiguous state", t => {
+  const dir = sandbox(t);
+  const binding = "a".repeat(64);
+  const current = join(dir, "beyondcli.sqlite");
+  const old = join(dir, legacyStorage.journal);
+  const initial = openJournal(dir, binding, { initialize: true });
+  assert.equal(initial.cas(binding, 0, { binding, rev: 1, runs: [] }), true);
+  initial.close();
+  renameSync(current, old);
+  const resumed = openJournal(dir, binding);
+  assert.equal(resumed.read(binding).rev, 1);
+  assert.equal(resumed.cas(binding, 1, { binding, rev: 2, runs: [] }), true);
+  resumed.close();
+  assert.equal(existsSync(current), false);
+  assert.throws(() => openJournal(dir, binding, { initialize: true }));
+  writeFileSync(current, "not a journal", {mode: 0o600});
+  assert.throws(() => openJournal(dir, binding));
 });

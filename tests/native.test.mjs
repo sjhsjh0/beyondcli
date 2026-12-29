@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { fixture } from "../plugins/project-k/skills/project-k/scripts/simulation.mjs";
-import { setup, advance } from "../plugins/project-k/skills/project-k/scripts/native.mjs";
+import { fixture } from "../plugins/beyondcli/skills/beyondcli/scripts/simulation.mjs";
+import { setup, advance } from "../plugins/beyondcli/skills/beyondcli/scripts/native.mjs";
 
 const tick = f => advance(f.host, f.plan);
 const next = async (f, status) => assert.equal((await tick(f)).status, status);
@@ -20,7 +20,7 @@ async function submit(f, changes = {}) {
 }
 
 test("CLI blocks host actions and distinguishes synthetic observations", () => {
-  const cli = process.env.PROJECT_K_TEST_CLI || "plugins/project-k/skills/project-k/scripts/k.mjs";
+  const cli = process.env.BEYONDCLI_TEST_CLI || "plugins/beyondcli/skills/beyondcli/scripts/k.mjs";
   for (const op of ["setup", "dots", "dots-demo"]) {
     const r = spawnSync(process.execPath, [cli, op], { encoding: "utf8" });
     const data = JSON.parse(r.stdout);
@@ -225,12 +225,12 @@ test("CI proof must match the tested SHA before an owner can accept", async () =
 });
 
 test("one README change and independent checkout use real Git objects with simulated tasks", async t => {
-  const { inspectCheckout } = await import("../plugins/project-k/skills/project-k/scripts/queue.mjs");
+  const { inspectCheckout } = await import("../plugins/beyondcli/skills/beyondcli/scripts/queue.mjs");
   const { execFileSync } = await import("node:child_process");
   const { mkdtempSync, rmSync, writeFileSync, readFileSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
-  const root = mkdtempSync(join(tmpdir(), "project-k-proof-"));
+  const root = mkdtempSync(join(tmpdir(), "beyondcli-proof-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const writer = join(root, "writer"), reviewer = join(root, "reviewer");
   const git = (...args) => execFileSync("git", ["-c", "user.email=fixture@example.invalid",

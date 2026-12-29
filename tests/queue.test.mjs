@@ -4,6 +4,8 @@ import { DatabaseSync } from "node:sqlite";
 import { spawn, spawnSync, execFileSync } from "node:child_process";
 import {
   existsSync,
+  mkdirSync,
+  renameSync,
   mkdtempSync,
   rmSync,
   symlinkSync,
@@ -13,16 +15,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { legacyStorage } from "../plugins/beyondcli/skills/beyondcli/scripts/storage-paths.mjs";
+
 const cli =
-  process.env.PROJECT_K_TEST_CLI ||
+  process.env.BEYONDCLI_TEST_CLI ||
   fileURLToPath(
     new URL(
-      "../plugins/project-k/skills/project-k/scripts/k.mjs",
+      "../plugins/beyondcli/skills/beyondcli/scripts/k.mjs",
       import.meta.url,
     ),
   );
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), "project-k-test-"));
+  const root = mkdtempSync(join(tmpdir(), "beyondcli-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const cwd = join(root, "control");
   const env = {
@@ -149,7 +153,7 @@ test("tools and temporary offline demo from the real entry point", (t) => {
   assert.deepEqual(d.reserved, ["search", "guide"]);
   assert.equal(d.replayAssignments, 0);
   assert.equal(d.rev, 14);
-  assert.equal(existsSync(join(cwd, ".git/project-k-v1")), false);
+  assert.equal(existsSync(join(cwd, ".git/beyondcli-v1")), false);
 });
 
 test("empty read, malformed data and scope traversal do not seed state", (t) => {
@@ -169,7 +173,7 @@ test("empty read, malformed data and scope traversal do not seed state", (t) => 
     run("apply", { ...input("claim"), force: true }).error,
     "invalid_fields",
   );
-  assert.equal(existsSync(join(cwd, ".git/project-k-v1")), false);
+  assert.equal(existsSync(join(cwd, ".git/beyondcli-v1")), false);
 });
 
 test("stable intake ID, normalized source duplicates, request conflict and stale revision", (t) => {
@@ -374,7 +378,7 @@ test("dependencies need accepted ancestor; revoke cascades and old claims cannot
 test("altered persisted state stops processing", (t) => {
   const { start, run, cwd } = fixture(t);
   start();
-  const db = new DatabaseSync(join(cwd, ".git/project-k-v1/queue.sqlite"));
+  const db = new DatabaseSync(join(cwd, ".git/beyondcli-v1/queue.sqlite"));
   db.exec("UPDATE events SET state='[]' WHERE rev=3");
   db.close();
   assert.equal(run("status").error, "invalid_history");
@@ -382,7 +386,7 @@ test("altered persisted state stops processing", (t) => {
 
 test("symlink state is rejected", (t) => {
   const { run, cwd, root } = fixture(t);
-  symlinkSync(root, join(cwd, ".git/project-k-v1"));
+  symlinkSync(root, join(cwd, ".git/beyondcli-v1"));
   assert.equal(run("status").error, "unsafe_state_dir");
 });
 
@@ -443,4 +447,27 @@ test("repair budget stops after the initial result and two fixes", (t) => {
     base,
     evidence: "extra",
   });
+});
+
+test("existing queue is reopened in place and competing stores fail closed", (t) => {
+  const { cwd, intake, state, auth, run } = fixture(t);
+  intake();
+  const saved = state();
+  const old = join(cwd, ".git", legacyStorage.queue);
+  const current = join(cwd, ".git", "beyondcli-v1");
+  renameSync(current, old);
+  assert.deepEqual(state(), saved);
+  auth();
+  assert.equal(state().rev, 2);
+  assert.equal(existsSync(current), false);
+  mkdirSync(current);
+  assert.equal(run("status").error, "ambiguous_state_paths");
+  assert.equal(existsSync(join(old, "queue.sqlite")), true);
+});
+test("missing legacy queue database cannot be silently replaced", (t) => {
+  const { cwd, run, input } = fixture(t);
+  mkdirSync(join(cwd, ".git", legacyStorage.queue));
+  const result = run("apply", input("intake", { channel:"mail", external:"a", title:"Task a", files:["a.txt"], needs:[] }));
+  assert.equal(result.error, "state_missing");
+  assert.equal(existsSync(join(cwd, ".git", "beyondcli-v1")), false);
 });
