@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-k",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Set up a private project queue, coordinate scoped Cloud tasks on supported hosts and review exact commits.",
   "license": "MIT",
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "interface": {
-        "displayName": "Project K",
+        "displayName": "BeyondCLI",
         "shortDescription": "Coordinate and verify tasks",
         "longDescription": "Set up a private project queue, coordinate scoped Cloud tasks on supported hosts and review exact commits.",
         "category": "Productivity",

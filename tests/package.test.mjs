@@ -6,6 +6,7 @@ const json = (p) => JSON.parse(file(p));
 test("marketplace, version, skill and bundled script paths resolve offline", () => {
   const market = json(".agents/plugins/marketplace.json");
   assert.equal(market.name, "project-k-local");
+  assert.equal(market.interface.displayName, "BeyondCLI");
   assert.equal(market.plugins.length, 1);
   const [plugin] = market.plugins;
   assert.deepEqual(plugin.source, {
@@ -44,6 +45,7 @@ test("portable and compatibility manifests share a real English setup skill", ()
   assert.equal(portable.version, overlay.version);
   assert.equal(portable.license, "MIT");
   for (const ui of [overlay.interface, portable.extensions["com.openai"].interface]) {
+    assert.equal(ui.displayName, "BeyondCLI");
     assert.equal(ui.shortDescription, "Coordinate and verify tasks");
     assert.ok(ui.shortDescription.length <= 30);
   }
